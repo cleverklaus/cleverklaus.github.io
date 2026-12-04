@@ -143,7 +143,7 @@ h2.title { font: 600 clamp(1.9rem, 3.4vw, 2.6rem)/1.1 var(--display); letter-spa
 
 .site-footer { padding-block: 28px 40px; color: var(--muted); font-size: .92rem; }
 
-/* full-width project figure for wide charts */
+/* full-width project figure for wide diagrams */
 .project.wide { grid-template-columns: 1fr; gap: 24px; }
 .project.wide .shot { overflow-x: auto; }
 .project.wide .shot img { min-width: 760px; }
