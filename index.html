@@ -82,6 +82,21 @@
         <h2 class="title" id="work-title">Projects</h2>
         <p class="intro">Analysis projects with the code and results public on GitHub. The pricing work I do at Delivery Hero and TIER is described under experience, since the data is not mine to publish.</p>
 
+        <article class="project wide">
+          <figure class="shot">
+            <img src="assets/img/projects/ticket-agent-workflow.png" width="2286" height="490" alt="n8n workflow: tickets are read from a sheet, looped one by one, matched with a knowledge base, classified by Claude, validated, checked against escalation rules and saved as either an escalated ticket or a draft response.">
+            <figcaption>The n8n workflow, from the test run on 12 tickets.</figcaption>
+          </figure>
+          <div>
+            <h3>AI customer success agent</h3>
+            <p class="stack">n8n, Claude, JavaScript, Google Sheets</p>
+            <p>An automation that classifies customer support tickets, finds the intent and priority, checks an internal knowledge base and drafts a reply. JavaScript steps validate Claude's output and apply fixed business rules, and a ticket goes to a human when confidence is below 0.75, the topic is sensitive, the priority is high or the knowledge base has a gap. Nothing is sent to customers automatically.</p>
+            <p class="result">In a test run on 12 fictional tickets, 9 were escalated to human review and 3 were saved as draft responses. The run also exposed a bug that overwrote original messages, so the source data is now kept out of every update step.</p>
+            <p>It is a proof of concept on fictional data. The accuracy evaluation is still to come.</p>
+            <p class="links"><a href="https://github.com/cleverklaus/ai-customer-success-agent">Code and workflow on GitHub</a></p>
+          </div>
+        </article>
+
         <article class="project">
           <figure class="shot">
             <img src="assets/img/projects/sessions-by-source.png" width="362" height="126" alt="MySQL Workbench result: website sessions grouped by traffic source, with Google non-brand search at 3,562 sessions.">
