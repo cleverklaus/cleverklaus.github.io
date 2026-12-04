@@ -82,6 +82,21 @@
         <h2 class="title" id="work-title">Projects</h2>
         <p class="intro">Analysis projects with the code and results public on GitHub. The pricing work I do at Delivery Hero and TIER is described under experience, since the data is not mine to publish.</p>
 
+        <article class="project wide">
+          <figure class="shot">
+            <img src="assets/img/projects/etf-monte-carlo.png" width="2200" height="1220" alt="Chart of simulated 12-month outcomes for 100 invested in three funds. After 12 months the 5th to 95th percentile range is 85 to 144 for the S&amp;P 500, 80 to 153 for the Future of Defence ETF and 74 to 164 for the Automation and Robotics ETF, with a shared median of 110.">
+            <figcaption>10,000 simulated paths per fund. Illustration, not a forecast.</figcaption>
+          </figure>
+          <div>
+            <h3>Monte Carlo simulation of three ETFs</h3>
+            <p class="stack">Python, NumPy, matplotlib</p>
+            <p>I simulated the next 12 months for the S&amp;P 500, the Future of Defence ETF (NATO) and the Automation and Robotics ETF (RBOT). Each fund gets 10,000 price paths with daily steps, using each fund's published volatility and the S&amp;P 500's long-run return as the median growth for all three.</p>
+            <p class="result">The funds differ in the width of the range, not the middle: 100 invested ends between 85 and 144 for the S&amp;P 500, 80 and 153 for defence, and 74 and 164 for robotics (5th to 95th percentile). The chance of ending below 100 rises from about 27% to 30% to 35%.</p>
+            <p>The same median growth for every fund is a deliberate choice, because NATO has only three years of history. The chart shows risk, not which fund will win.</p>
+            <p class="links"><a href="https://github.com/cleverklaus/cleverklaus.github.io/blob/main/projects/etf-monte-carlo/simulate.py">Code on GitHub</a></p>
+          </div>
+        </article>
+
         <article class="project">
           <figure class="shot">
             <img src="assets/img/projects/sessions-by-source.png" width="362" height="126" alt="MySQL Workbench result: website sessions grouped by traffic source, with Google non-brand search at 3,562 sessions.">
