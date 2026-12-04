@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World population dashboard, 1950 to 2100 | Bryan Cambronero Serrano</title>
+  <meta name="description" content="Interactive world map of population, fertility and median age for every country from 1950 to 2100, using UN World Population Prospects 2024.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316202b'/%3E%3Cpath d='M5 25 C11 25 12 8 16 8 C20 8 21 25 27 25' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='3' fill='%23f2a900'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../index.html">Bryan Cambronero Serrano</a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="btn ghost" href="../../index.html#work">Back to portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap dash">
+    <div class="dash-head">
+      <h1>World population, 1950 to 2100</h1>
+      <p class="sub">Pick a measure, then drag the year or press play to watch the map change. Click a country to see its full history and projection.</p>
+    </div>
+
+    <noscript><p class="notice">This dashboard needs JavaScript to draw the map.</p></noscript>
+
+    <div class="controls">
+      <fieldset class="metric">
+        <legend>Measure</legend>
+        <label><input type="radio" name="metric" value="pop" checked><span>Population</span></label>
+        <label><input type="radio" name="metric" value="fert"><span>Births per woman</span></label>
+        <label><input type="radio" name="metric" value="age"><span>Median age</span></label>
+      </fieldset>
+
+      <div class="year-control">
+        <button type="button" id="play" class="play" aria-pressed="false">Play</button>
+        <div class="year-slider">
+          <label for="year">Year</label>
+          <input id="year" type="range" min="1950" max="2100" step="1" value="2026">
+        </div>
+        <p class="year-out"><span id="year-out">2026</span><span id="period" class="period">UN projection</span></p>
+      </div>
+    </div>
+
+    <dl class="kpis" aria-label="World totals for the selected year">
+      <div><dt>World population</dt><dd id="kpi-pop">8.2 billion</dd></div>
+      <div><dt>Births per woman, world</dt><dd id="kpi-fert">2.2</dd></div>
+      <div><dt>Median age, world</dt><dd id="kpi-age">30 years</dd></div>
+    </dl>
+
+    <div class="grid">
+      <div class="card map-card">
+        <h2 id="map-title">Population by country</h2>
+        <div class="map-wrap">
+          <svg id="map" viewBox="0 0 960 500" role="img" aria-labelledby="map-title"></svg>
+          <div id="tip" class="tip" role="presentation" hidden></div>
+        </div>
+        <ol id="legend" class="legend" aria-label="Map colour key"></ol>
+        <p class="note">Small countries and territories are in the ranking and the country list but too small to show on the map.</p>
+      </div>
+
+      <div class="card rank-card">
+        <h2 id="rank-title">Ten most populous</h2>
+        <ol id="rank" class="rank"></ol>
+      </div>
+    </div>
+
+    <div class="card trend-card">
+      <div class="trend-head">
+        <h2 id="trend-title">History and projection</h2>
+        <label class="pick">Country <select id="country"></select></label>
+      </div>
+      <svg id="trend" viewBox="0 0 720 250" role="img" aria-labelledby="trend-title"></svg>
+      <p id="trend-sum" class="note"></p>
+    </div>
+
+    <p class="source">
+      Source: United Nations, Department of Economic and Social Affairs, Population Division (2024), World Population Prospects 2024, Online Edition, licensed CC BY 3.0 IGO, as packaged in
+      <a href="https://github.com/datasets/world-population-prospects">datasets/world-population-prospects</a>.
+      Values up to 2023 are UN estimates and from 2024 they are the UN medium-variant projection, not observations.
+      The UN counts Somaliland within Somalia and Northern Cyprus within Cyprus, and the map follows that.
+      Map outlines: Natural Earth via <a href="https://github.com/vega/vega-datasets">vega-datasets</a>.
+      Built with plain JavaScript; <a href="https://github.com/cleverklaus/cleverklaus.github.io/tree/main/projects/world-population">code on GitHub</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">&copy; 2026 Bryan Cambronero Serrano</div>
+  </footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

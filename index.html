@@ -84,6 +84,20 @@
 
         <article class="project wide">
           <figure class="shot">
+            <a href="projects/world-population/"><img src="assets/img/projects/world-population.png" width="1120" height="569" alt="Dashboard with a world map shaded by population in 2026 and a ranking of the ten most populous countries, led by India and China."></a>
+            <figcaption>The dashboard at 2026. Choose a measure, drag the year and click a country.</figcaption>
+          </figure>
+          <div>
+            <h3>World population dashboard</h3>
+            <p class="stack">JavaScript, SVG, UN World Population Prospects 2024</p>
+            <p>An interactive world map of population, births per woman and median age for every country from 1950 to 2100. Drag the year or press play to watch the map change, rank the top ten for any year, and click a country to see its history and the UN projection. I prepared the data and map outlines with a Node script and built the charts without any chart library.</p>
+            <p class="result">In the UN data, India overtakes China as the most populous country in 2022, and world population peaks at about 10.3 billion in 2084.</p>
+            <p class="links"><a href="projects/world-population/">Open the dashboard</a></p>
+          </div>
+        </article>
+
+        <article class="project wide">
+          <figure class="shot">
             <img src="assets/img/projects/etf-monte-carlo.png" width="2200" height="1220" alt="Chart of simulated 12-month outcomes for 100 invested in three funds. After 12 months the 5th to 95th percentile range is 85 to 144 for the S&amp;P 500, 80 to 153 for the Future of Defence ETF and 74 to 164 for the Automation and Robotics ETF, with a shared median of 110.">
             <figcaption>10,000 simulated paths per fund. Illustration, not a forecast.</figcaption>
           </figure>
@@ -94,6 +108,21 @@
             <p class="result">The funds differ in the width of the range, not the middle: 100 invested ends between 85 and 144 for the S&amp;P 500, 80 and 153 for defence, and 74 and 164 for robotics (5th to 95th percentile). The chance of ending below 100 rises from about 27% to 30% to 35%.</p>
             <p>The same median growth for every fund is a deliberate choice, because NATO has only three years of history. The chart shows risk, not which fund will win.</p>
             <p class="links"><a href="https://github.com/cleverklaus/cleverklaus.github.io/blob/main/projects/etf-monte-carlo/simulate.py">Code on GitHub</a></p>
+          </div>
+        </article>
+
+        <article class="project wide">
+          <figure class="shot">
+            <img src="assets/img/projects/ticket-agent-workflow.png" width="2286" height="490" alt="n8n workflow: tickets are read from a sheet, looped one by one, matched with a knowledge base, classified by Claude, validated, checked against escalation rules and saved as either an escalated ticket or a draft response.">
+            <figcaption>The n8n workflow, from the test run on 12 tickets.</figcaption>
+          </figure>
+          <div>
+            <h3>AI customer success agent</h3>
+            <p class="stack">n8n, Claude, JavaScript, Google Sheets</p>
+            <p>An automation that classifies customer support tickets, finds the intent and priority, checks an internal knowledge base and drafts a reply. JavaScript steps validate Claude's output and apply fixed business rules, and a ticket goes to a human when confidence is below 0.75, the topic is sensitive, the priority is high or the knowledge base has a gap. Nothing is sent to customers automatically.</p>
+            <p class="result">In a test run on 12 fictional tickets, 9 were escalated to human review and 3 were saved as draft responses. The run also exposed a bug that overwrote original messages, so the source data is now kept out of every update step.</p>
+            <p>It is a proof of concept on fictional data. The accuracy evaluation is still to come.</p>
+            <p class="links"><a href="https://github.com/cleverklaus/ai-customer-success-agent">Code and workflow on GitHub</a></p>
           </div>
         </article>
 
@@ -126,18 +155,6 @@
           </div>
         </article>
 
-        <article class="project">
-          <figure class="shot plain">
-            <p>Interactive dashboard</p>
-            <figcaption>Opens in Looker Studio</figcaption>
-          </figure>
-          <div>
-            <h3>World population dashboard</h3>
-            <p class="stack">Looker Studio (formerly Google Data Studio)</p>
-            <p>An interactive dashboard that lets you explore world population figures by country.</p>
-            <p class="links"><a href="https://datastudio.google.com/s/hNWRQeDFSW8">Open the dashboard</a></p>
-          </div>
-        </article>
       </div>
     </section>
 
