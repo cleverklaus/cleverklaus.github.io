@@ -1,182 +1,233 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-	<!-- Metas -->
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-	<title>Bryan - Business Analyst</title>
-	<meta name="description" content="Kano - Creative Minimal Portfolio HTML Template">
-
-	<!-- External CSS -->
-	<link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
-	<link rel="stylesheet" href="assets/css/themify-icons.css">
-
-	<!-- Custom CSS -->
-	<link rel="stylesheet" href="assets/css/main.css">
-	<link rel="stylesheet" href="assets/css/colors.css">
-	<link rel="stylesheet" href="assets/css/responsive.css">
-
-	<!-- Google Fonts -->
-	<link href="https://fonts.googleapis.com/css?family=Montserrat:500,600%7CPoppins:400,500,600&display=swap" rel="stylesheet">
-
-	<!-- Favicon -->
-	<link rel="icon" href="assets/img/bcan.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bryan Cambronero Serrano | Senior Pricing and Revenue Analyst</title>
+  <meta name="description" content="Bryan Cambronero Serrano is a Senior Pricing and Revenue Analyst in Berlin. Dynamic pricing, price elasticity, A/B testing and revenue analytics for marketplaces.">
+  <meta property="og:title" content="Bryan Cambronero Serrano | Senior Pricing and Revenue Analyst">
+  <meta property="og:description" content="Dynamic pricing, price elasticity, A/B testing and revenue analytics for marketplaces.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316202b'/%3E%3Cpath d='M5 25 C11 25 12 8 16 8 C20 8 21 25 27 25' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='3' fill='%23f2a900'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-	<!-- ========== Header ========== -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Bryan Cambronero Serrano</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#work">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="assets/Bryan-Cambronero-Serrano-CV.pdf" download>Download CV</a>
+      </nav>
+    </div>
+  </header>
 
-	<header class="main-header">
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <h1 id="hero-title">Senior Pricing and Revenue Analyst</h1>
+          <p class="lede">I design dynamic pricing, price elasticity models and pricing experiments for marketplaces and two-sided platforms.</p>
+          <p class="where">Senior Revenue and Pricing Analyst at Delivery Hero, Berlin.</p>
+          <div class="actions">
+            <a class="btn" href="assets/Bryan-Cambronero-Serrano-CV.pdf" download>Download CV</a>
+            <a class="btn ghost" href="#work">See my projects</a>
+          </div>
+        </div>
 
-		<div class="container">
+        <figure class="curve" aria-labelledby="curve-title">
+          <h2 id="curve-title">Where does profit peak?</h2>
+          <p class="hint">Drag the price and watch orders, margin and elasticity move.</p>
+          <svg viewBox="0 0 480 300" role="img" aria-label="Profit curve against price. Profit rises, peaks at a price of 6 euros, then falls.">
+            <line class="axis" x1="44" y1="268" x2="456" y2="268"/>
+            <line class="axis" x1="44" y1="28" x2="44" y2="268"/>
+            <text class="tick" x="44" y="286" text-anchor="middle">2</text>
+            <text class="tick" x="147" y="286" text-anchor="middle">4</text>
+            <text class="tick" x="250" y="286" text-anchor="middle">6</text>
+            <text class="tick" x="353" y="286" text-anchor="middle">8</text>
+            <text class="tick" x="456" y="286" text-anchor="middle">10</text>
+            <text class="tick" x="456" y="299" text-anchor="end">Price (&#8364;)</text>
+            <text class="tick" x="52" y="36">Profit</text>
+            <path id="curve-line" class="line draw" d=""/>
+            <line id="curve-guide" class="guide" x1="0" y1="0" x2="0" y2="268"/>
+            <circle id="curve-opt" class="opt-ring" r="9" cx="250" cy="55"/>
+            <text class="opt-label" x="266" y="50">Peak at &#8364;6.00</text>
+            <circle id="curve-dot" class="dot" r="5" cx="0" cy="0"/>
+          </svg>
 
-			<a href="index.html">
-				<img src="assets/img/bi.PNG" class="logo" alt="">
-			</a>
+          <div class="slider">
+            <label for="price"><span>Price</span><span id="price-label">&#8364;4.00</span></label>
+            <input id="price" type="range" min="2.5" max="9.5" step="0.05" value="4">
+          </div>
+          <dl class="readout">
+            <div><dt>Orders</dt><dd id="out-orders">60</dd></div>
+            <div><dt>Profit</dt><dd id="out-profit">&#8364;120</dd></div>
+            <div><dt>Elasticity</dt><dd id="out-elast">&#8722;0.67</dd></div>
+          </dl>
+          <p class="verdict" id="verdict" aria-live="polite"></p>
+          <p class="disclaimer">Illustrative demand curve (unit cost &#8364;2), not company data.</p>
+        </figure>
+      </div>
+    </section>
 
-			<a href="#" class="open-nav">
-				<i></i>
-			</a>
+    <section id="work" class="band" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 class="title" id="work-title">Projects</h2>
+        <p class="intro">Analysis projects with the code and results public on GitHub. The pricing work I do at Delivery Hero and TIER is described under experience, since the data is not mine to publish.</p>
 
-			<div class="clearfix"></div>
+        <article class="project">
+          <figure class="shot">
+            <img src="assets/img/projects/sessions-by-source.png" width="362" height="126" alt="MySQL Workbench result: website sessions grouped by traffic source, with Google non-brand search at 3,562 sessions.">
+            <img src="assets/img/projects/conversion-rate.png" width="189" height="45" alt="MySQL Workbench result: 3,860 sessions, 112 orders, conversion rate 2.9016 percent.">
+            <figcaption>Query results from MySQL Workbench.</figcaption>
+          </figure>
+          <div>
+            <h3>Which traffic sources drive ecommerce sessions?</h3>
+            <p class="stack">MySQL, joins, aggregation</p>
+            <p>I queried a website sessions and orders database to rank traffic sources by sessions, then measured how many sessions from the biggest source turned into orders.</p>
+            <p class="result">Google non-brand search was the largest source, and 112 orders from 3,860 of its sessions gave a 2.9% conversion rate.</p>
+            <p class="links"><a href="https://github.com/cleverklaus/Marketing-Analysis">Code on GitHub</a></p>
+          </div>
+        </article>
 
-		</div> <!-- /.container -->
+        <article class="project">
+          <figure class="shot">
+            <img src="assets/img/projects/sales-trend.png" width="951" height="330" alt="Line chart of monthly sales from 2011 to 2014, rising from about 100,000 to about 500,000 with a peak near the end of each year.">
+            <figcaption>Monthly sales, 2011 to 2014.</figcaption>
+          </figure>
+          <div>
+            <h3>International sales analysis</h3>
+            <p class="stack">Python, pandas, matplotlib, seaborn</p>
+            <p>I cleaned and explored 51,290 orders from a global superstore dataset and answered eight business questions: sales trend, best-selling products, shipping mode, lead time, profit by category and sales by country.</p>
+            <p class="result">Monthly sales grew about fivefold over four years with a peak near each year end. Copiers were the most profitable sub-category, while tables lost money.</p>
+            <p class="links"><a href="https://github.com/cleverklaus/International_Sales_Analysis/blob/main/International_Sales_Analysis%20(1).ipynb">Notebook on GitHub</a></p>
+          </div>
+        </article>
 
-	</header> <!-- /.main-header -->
+        <article class="project">
+          <figure class="shot plain">
+            <p>Interactive dashboard</p>
+            <figcaption>Opens in Looker Studio</figcaption>
+          </figure>
+          <div>
+            <h3>World population dashboard</h3>
+            <p class="stack">Looker Studio (formerly Google Data Studio)</p>
+            <p>An interactive dashboard that lets you explore world population figures by country.</p>
+            <p class="links"><a href="https://datastudio.google.com/s/hNWRQeDFSW8">Open the dashboard</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
 
+    <section id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <h2 class="title" id="exp-title">Experience</h2>
+        <p class="intro">Five years in pricing, revenue and decision science for European marketplaces.</p>
 
-	<!-- ========== Main ========== -->
+        <div class="job">
+          <p class="when">March 2024 to present</p>
+          <div>
+            <h3>Senior Revenue and Pricing Analyst</h3>
+            <p class="org">Delivery Hero SE, Berlin</p>
+            <ul>
+              <li>Built and deployed time-of-day dynamic pricing across EMEA marketplaces: 45% revenue growth in Norway and 15% higher order frequency in Czechia.</li>
+              <li>Designed pricing A/B tests and causal inference studies to measure elasticity and profit trade-offs, and presented the results to senior leadership and at the company All-Hands.</li>
+              <li>Automated experiment analysis with Python, BigQuery, n8n and LLMs, saving up to 100 hours of manual work, and built Tableau dashboards for self-service pricing analytics.</li>
+            </ul>
+          </div>
+        </div>
 
-	<main>
-		
-		<div class="container">
+        <div class="job">
+          <p class="when">October 2022 to January 2024</p>
+          <div>
+            <h3>Decision Scientist, Pricing and Revenue Optimisation</h3>
+            <p class="org">TIER Mobility SE, Berlin</p>
+            <ul>
+              <li>Analysed price elasticity, unit economics and competitive positioning across DACH, then redesigned promotion and discount logic to cut discount leakage by 30%.</li>
+              <li>Built self-service dashboards for Commercial, Product, Operations and Finance, with team-wide KPI tracking and root-cause frameworks.</li>
+            </ul>
+          </div>
+        </div>
 
-			<div class="hero">
-				
-				<h1>Hello! &amp;<br> Welcome to my Website<br> Let's dive deep into data.</h1>
-				<br>
-				<p>  In this section you can see some of my projects and recent blogs.</p>
+        <div class="job">
+          <p class="when">December 2018 to April 2020</p>
+          <div>
+            <h3>Product and Commercial Analyst</h3>
+            <p class="org">Novelteak S.A.</p>
+            <ul>
+              <li>Analysed pricing, sales performance and customer demand, and built leadership dashboards that supported a 20% revenue increase.</li>
+            </ul>
+          </div>
+        </div>
 
-				<ul class="social-links">
-					<li><a href="https://github.com/cleverklaus" target="_blank">github</a></li>
-					<li><a href="https://linkedin.com/in/bryannero" target="_blank">Linkedin</a></li>
-				</ul>
+        <div class="more">
+          <div>
+            <h3>Education</h3>
+            <p>Master's in Business, Product and Service Management, Polytechnic University of Valencia</p>
+            <p>B.Eng. in Industrial Wood Technology, TEC Institute of Technology</p>
+          </div>
+          <div>
+            <h3>Certifications</h3>
+            <p>Claude AI Workflows (2026)</p>
+            <p>Advanced SQL, MySQL Data Analysis and BI, Udemy</p>
+            <p>SQL and Python for Data Science, IBM</p>
+            <p>Marketing Analytics, University of Illinois</p>
+          </div>
+          <div>
+            <h3>Languages</h3>
+            <p>English (fluent), Spanish (native), German (intermediate), Mandarin Chinese (basic)</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-			</div> <!-- /.hero -->
+    <section class="band" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 class="title" id="skills-title">Tools and methods</h2>
+        <dl class="skills">
+          <div>
+            <dt>Data and programming</dt>
+            <dd>SQL (BigQuery, MySQL), Python (pandas, scikit-learn, statsmodels, SciPy), statistical modelling, automated data pipelines.</dd>
+          </div>
+          <div>
+            <dt>Pricing and experimentation</dt>
+            <dd>Dynamic pricing algorithms, price elasticity modelling, A/B testing, causal inference (difference-in-differences, synthetic control), margin and discount optimisation.</dd>
+          </div>
+          <div>
+            <dt>BI and automation</dt>
+            <dd>Tableau, Looker, Power BI, Excel scenario modelling, n8n and LLM workflow automation.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
 
-			<div class="featured-works">
-				<a href="https://github.com/cleverklaus/Marketing-Analysis" target="_blank">
-					<div class="single-project.html">
-						<div class="item">
-							<div class="item-img">
-								<img src="assets/img/50shop.jpg" alt="" class="img-cover">
-							</div>
-								<h2 class="item-title">SQL <br>Ecommerce Data <br> Analysis</h2>
-								<h3 class="item-category">MySQL</h3>
-						</div>
-					</div>
-				</a>
-				<div class="clearfix"></div>
-				<a href="https://datastudio.google.com/s/hNWRQeDFSW8" target="_blank">
-					<div class="single-project.html">
-						<div class="item">
-							<div class="item-img">
-								<img src="assets/img/city.jpg" alt="" class="img-cover">
-							</div>
-							<h2 class="item-title">World's<br> Population<br> </h2>
-							<h3 class="item-category">Dashboard</h3>
-						</div>
-					</div>
-				</a>
-				<div class="clearfix"></div>
-				<a href="https://github.com/cleverklaus/International_Sales_Analysis/blob/main/International_Sales_Analysis%20(1).ipynb" target="_blank">
-					<div class ="single-project.html">
-						<div class="item">
-							<div class="item-img">
-								<img src="assets/img/apple.jpg" alt="" class="img-cover">
-							</div>
-							<h2 class="item-title">International Sales Analysis<br> Python</h2>
-							<h3 class="item-category">Pandas</h3>
-						</div>
-					</div>
-				</a>
-				<!--		
-				<a href="single-project.html">
-					<div class="item">
-						<div class="item-img">
-							<img src="assets/img/image-placeholder.jpg" alt="" class="img-cover">
-						</div>
-						<h2 class="item-title">muse<br> fashion</h2>
-						<h3 class="item-category">branding</h3>
-					</div>
-				</a>
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div>
+          <h2 class="title" id="contact-title">Get in touch</h2>
+          <p>Email me about pricing, experimentation or revenue analytics. I am based in Berlin.</p>
+          <a class="btn" href="assets/Bryan-Cambronero-Serrano-CV.pdf" download>Download CV</a>
+        </div>
+        <ul>
+          <li><a href="mailto:bcambcs@gmail.com">bcambcs@gmail.com</a></li>
+          <li><a href="https://linkedin.com/in/bryannero">LinkedIn</a></li>
+          <li><a href="https://github.com/cleverklaus">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
-				<div class="clearfix"></div>
+  <footer class="site-footer">
+    <div class="wrap">&copy; 2026 Bryan Cambronero Serrano</div>
+  </footer>
 
-				<a href="single-project.html">
-					<div class="item">
-						<div class="item-img">
-							<img src="assets/img/image-placeholder.jpg" alt="" class="img-cover">
-						</div>
-						<h2 class="item-title">rouge<br> magazine</h2>
-						<h3 class="item-category">publishing</h3>
-					</div>
-				</a>
-				-->
-			</div> <!-- /.featured-works -->
-
-			<div class="cta">
-				<h1>Ready to start a project?</h1>
-				<a href="contact.html" class="btn">contact me</a>
-			</div>
-
-		</div> <!-- /.container -->
-
-	</main> <!-- /main -->
-
-	<footer class="footer-default footer-default-border">
-
-		<div class="container">
-
-			<p class="copyright"><i class="far fa-copyright"></i> 2026 Bryan Cambronero. all rights reserved</p>
-
-			<ul class="follow-us-links">
-				<li><a href="https://github.com/cleverklaus" target="_blank"><i class="fab fa-github alt"></i></a></li>
-				<li><a href="https://linkedin.com/in/bryannero" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-			</ul> 
-
-			<div class="clearfix"></div>
-
-		</div> <!-- /.container -->
-
-	</footer> <!-- /.footer-default -->
-
-	<div class="aside-navigation-overlay">
-		
-		<div class="aside-navigation">
-			
-			<a href="#" class="close-nav"><i class="ti-close"></i></a>
-
-			<nav>
-				<ul>
-					<li><a href="index.html">home</a></li>
-					<li><a href="about.html">about</a></li>
-					<li><a href="portfolio.html">portfolio</a></li>
-					<li><a href="blog-list.html">blog</a></li>
-					<li><a href="contact.html">contact</a></li>
-				</ul>
-			</nav>
-
-			<ul class="social-icons">
-				<li><a href=""><i class="fab fa-github alt"></i></a></li>
-				<li><a href=""><i class="fab fa-linkedin-in"></i></a></li>
-			</ul>
-	
-		</div> <!-- /.aside-navigation -->
-
-	</div> <!-- /.aside-navigation-overlay -->
-
-	<script src="assets/js/main.js"></script>
+  <script src="assets/site.js"></script>
 </body>
 </html>
-
