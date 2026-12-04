@@ -84,16 +84,16 @@
 
         <article class="project wide">
           <figure class="shot">
-            <img src="assets/img/projects/ticket-agent-workflow.png" width="2286" height="490" alt="n8n workflow: tickets are read from a sheet, looped one by one, matched with a knowledge base, classified by Claude, validated, checked against escalation rules and saved as either an escalated ticket or a draft response.">
-            <figcaption>The n8n workflow, from the test run on 12 tickets.</figcaption>
+            <img src="assets/img/projects/etf-monte-carlo.png" width="2200" height="1220" alt="Chart of simulated 12-month outcomes for 100 invested in three funds. After 12 months the 5th to 95th percentile range is 85 to 144 for the S&amp;P 500, 80 to 153 for the Future of Defence ETF and 74 to 164 for the Automation and Robotics ETF, with a shared median of 110.">
+            <figcaption>10,000 simulated paths per fund. Illustration, not a forecast.</figcaption>
           </figure>
           <div>
-            <h3>AI customer success agent</h3>
-            <p class="stack">n8n, Claude, JavaScript, Google Sheets</p>
-            <p>An automation that classifies customer support tickets, finds the intent and priority, checks an internal knowledge base and drafts a reply. JavaScript steps validate Claude's output and apply fixed business rules, and a ticket goes to a human when confidence is below 0.75, the topic is sensitive, the priority is high or the knowledge base has a gap. Nothing is sent to customers automatically.</p>
-            <p class="result">In a test run on 12 fictional tickets, 9 were escalated to human review and 3 were saved as draft responses. The run also exposed a bug that overwrote original messages, so the source data is now kept out of every update step.</p>
-            <p>It is a proof of concept on fictional data. The accuracy evaluation is still to come.</p>
-            <p class="links"><a href="https://github.com/cleverklaus/ai-customer-success-agent">Code and workflow on GitHub</a></p>
+            <h3>Monte Carlo simulation of three ETFs</h3>
+            <p class="stack">Python, NumPy, matplotlib</p>
+            <p>I simulated the next 12 months for the S&amp;P 500, the Future of Defence ETF (NATO) and the Automation and Robotics ETF (RBOT). Each fund gets 10,000 price paths with daily steps, using each fund's published volatility and the S&amp;P 500's long-run return as the median growth for all three.</p>
+            <p class="result">The funds differ in the width of the range, not the middle: 100 invested ends between 85 and 144 for the S&amp;P 500, 80 and 153 for defence, and 74 and 164 for robotics (5th to 95th percentile). The chance of ending below 100 rises from about 27% to 30% to 35%.</p>
+            <p>The same median growth for every fund is a deliberate choice, because NATO has only three years of history. The chart shows risk, not which fund will win.</p>
+            <p class="links"><a href="https://github.com/cleverklaus/cleverklaus.github.io/blob/main/projects/etf-monte-carlo/simulate.py">Code on GitHub</a></p>
           </div>
         </article>
 
